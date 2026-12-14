@@ -151,12 +151,19 @@
       border: 1px solid rgba(0,0,0,0.1);
     }
     .services-art {
-      display: grid;
-      place-items: center;
-      padding: 40px;
+      position: relative;
+      overflow: hidden;
       border-right: 1px solid rgba(0,0,0,0.1);
+      background: #eee;
     }
-    .services-art img { width: 100%; max-width: 520px; height: auto; display: block; }
+    .services-art video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
     .services-list { list-style: none; margin: 0; padding: 0; }
     .services-list li {
       display: flex;
@@ -257,7 +264,7 @@
       .work-statement { margin-top: 24px; font-size: clamp(16px, 4.6vw, 22px); }
       .work-photo { margin-top: 48px; aspect-ratio: 4 / 5; }
       .services-box { grid-template-columns: 1fr; margin-top: 48px; }
-      .services-art { padding: 28px 20px; border-right: 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+      .services-art { aspect-ratio: 1 / 1; border-right: 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
       .services-list li { min-height: 68px; padding: 0 20px; font-size: 16px; }
       .overlay-top { padding: 16px; gap: 8px; }
       .close-btn { width: 44px; height: 44px; }
@@ -310,10 +317,12 @@
       <img src="cosa-faccio.jpg" alt="">
     </div>
 
-    <!-- SEZIONE SERVIZI: a sinistra la penna, a destra l'elenco -->
+    <!-- SEZIONE SERVIZI: a sinistra il video in loop (services.mp4), a destra l'elenco -->
     <div class="services-box">
       <div class="services-art">
-        <img src="pen.png" alt="">
+        <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+          <source src="services.mp4" type="video/mp4">
+        </video>
       </div>
       <!-- QUI CAMBI I SERVIZI: ogni riga è un <li>, ne puoi aggiungere o togliere -->
       <ul class="services-list">
